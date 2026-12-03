@@ -76,6 +76,34 @@ To probe the sanitized server, run `/tmp/asan/swapcycle` in the same container w
 point `scripts/api-probe.sh` at it, and check the container log for `AddressSanitizer` or `runtime error`.
 (`detect_container_overflow=0` is needed because Drogon itself is not built with ASan.)
 
+## 6. Matching and performance
+
+The matching tests (cycle finding, ranking and fairness, reasons, recommendations, the job, and an in-memory timing
+test on 3,000 readers) run with the backend tests above. To time search (target 3 s) and matching (target 5 s)
+against a real database, start from an empty one:
+
+```bash
+docker compose down -v && docker compose up -d --build
+scripts/perf/run-perf.sh
+```
+
+Rules, ranking points and the latest timings are in [matching.md](matching.md).
+
+## 7. One table of every test case
+
+`scripts/test-table.py` lists every backend, frontend, API-script and performance test case in
+[test-table.md](test-table.md) (and `test-table.csv`), with who added it and the latest result:
+
+```bash
+docker build backend -f backend/DockerFile --target build -t sc-build
+docker run --rm sc-build sh -c './build/swapcycle_tests --gtest_output=json:/tmp/g.json >/dev/null; cat /tmp/g.json' > g.json
+(cd frontend && npx vitest run --reporter=json --outputFile=../v.json)
+scripts/perf/run-perf.sh | tee perf.txt
+python scripts/test-table.py --gtest-json g.json --vitest-json v.json --perf-log perf.txt
+```
+
+Every option is optional; cases without results show "not run". Delete the three result files afterwards.
+
 ## Results on 10 November 2026
 
 | Check | Result |

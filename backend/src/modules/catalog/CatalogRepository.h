@@ -39,6 +39,8 @@ public:
                                                                                     int pageSize) = 0;
     // Only AVAILABLE, non-deleted copies.
     virtual drogon::Task<std::pair<std::vector<BookCopy>, std::int64_t>> search(SearchFilters filters) = 0;
+    // Every AVAILABLE, non-deleted copy, oldest first, at most `limit`. Read-only; used by matching.
+    virtual drogon::Task<std::vector<BookCopy>> listAvailable(int limit) = 0;
 
     virtual drogon::Task<std::vector<Photo>> listPhotos(std::vector<std::string> copyIds) = 0;
     // Inserts only while the copy has fewer than `maxPerCopy` photos. Returns false otherwise.
@@ -61,6 +63,7 @@ public:
     drogon::Task<std::pair<std::vector<BookCopy>, std::int64_t>> listByOwner(std::string ownerId, int page,
                                                                             int pageSize) override;
     drogon::Task<std::pair<std::vector<BookCopy>, std::int64_t>> search(SearchFilters filters) override;
+    drogon::Task<std::vector<BookCopy>> listAvailable(int limit) override;
     drogon::Task<std::vector<Photo>> listPhotos(std::vector<std::string> copyIds) override;
     drogon::Task<bool> insertPhoto(Photo photo, int maxPerCopy) override;
     drogon::Task<std::optional<Photo>> findPhoto(std::string photoId) override;

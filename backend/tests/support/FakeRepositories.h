@@ -187,6 +187,14 @@ public:
         const auto total = static_cast<std::int64_t>(found.size());
         co_return std::make_pair(std::move(found), total);
     }
+    drogon::Task<std::vector<catalog::BookCopy>> listAvailable(int limit) override {
+        std::vector<catalog::BookCopy> available;
+        for (const auto& entry : copies) {
+            if (static_cast<int>(available.size()) >= limit) break;
+            if (entry.second.status == "AVAILABLE" && !deleted[entry.first]) available.push_back(entry.second);
+        }
+        co_return available;
+    }
     drogon::Task<std::vector<catalog::Photo>> listPhotos(std::vector<std::string> copyIds) override {
         std::vector<catalog::Photo> found;
         for (const auto& photo : photos) {
@@ -253,6 +261,14 @@ public:
             if (owner == userId) mine.push_back(item);
         }
         co_return mine;
+    }
+    drogon::Task<std::vector<wishlist_search::OwnedWishItem>> listAllOpen(int limit) override {
+        std::vector<wishlist_search::OwnedWishItem> open;
+        for (const auto& entry : items) {
+            if (static_cast<int>(open.size()) >= limit) break;
+            if (!entry.second.fulfilledAt) open.push_back({entry.first, entry.second});
+        }
+        co_return open;
     }
     drogon::Task<std::int64_t> countForUser(std::string userId) override {
         co_return static_cast<std::int64_t>(

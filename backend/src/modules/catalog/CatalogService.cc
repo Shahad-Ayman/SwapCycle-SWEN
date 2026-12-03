@@ -193,6 +193,10 @@ drogon::Task<Page<ListingView>> CatalogService::listMine(std::string ownerId, in
     co_return Page<ListingView>{std::move(views), page, pageSize, result.second};
 }
 
+drogon::Task<std::vector<BookCopy>> CatalogService::listAvailableCopies() {
+    co_return co_await repository_->listAvailable(kMaxCopiesForMatching);
+}
+
 drogon::Task<Page<ListingView>> CatalogService::search(SearchFilters filters) {
     filters.query = validText(filters.query, "Search text", 0, 100);
     filters.title = validText(filters.title, "Title", 0, 100);

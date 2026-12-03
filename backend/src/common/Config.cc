@@ -111,6 +111,9 @@ AppConfig loadAppConfig(const EnvLookup& env) {
     collect(problems, [&] { config.cookieSecure = boolEnv(env, "COOKIE_SECURE", true); });
     collect(problems, [&] { config.port = intEnv(env, "PORT", 8080, 1, 65535); });
     collect(problems, [&] { config.dbPoolSize = intEnv(env, "DB_POOL_SIZE", 8, 1, 100); });
+    collect(problems, [&] {
+        config.matchingIntervalSeconds = intEnv(env, "MATCHING_INTERVAL_SECONDS", 300, 60, 86400);
+    });
     config.uploadDir = envOr(env, "UPLOAD_DIR", "/var/lib/swapcycle/uploads");
     config.drogonConfig = envOr(env, "DROGON_CONFIG", "config.json");
 

@@ -42,6 +42,7 @@ struct AppConfig {
     bool cookieSecure = true;    // COOKIE_SECURE
     int port = 8080;             // PORT
     int dbPoolSize = 8;          // DB_POOL_SIZE
+    int matchingIntervalSeconds = 300;  // MATCHING_INTERVAL_SECONDS (60 to 86400)
     std::string uploadDir;       // UPLOAD_DIR
     std::string drogonConfig;    // DROGON_CONFIG
 };

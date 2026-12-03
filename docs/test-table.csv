@@ -1,0 +1,451 @@
+ID,Area,Module,Type,Test case,File,Reference,Added by,Result
+BE-001,Backend,accounts,Unit / service,Account security: Hashes with argon2id and verifies,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.HashesWithArgon2idAndVerifies,burito7,pass
+BE-002,Backend,accounts,Unit / service,Account security: Same password gets different salts,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.SamePasswordGetsDifferentSalts,burito7,pass
+BE-003,Backend,accounts,Unit / service,Account security: Session token round trips,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.SessionTokenRoundTrips,burito7,pass
+BE-004,Backend,accounts,Unit / service,Account security: Session token carries session version,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.SessionTokenCarriesSessionVersion,burito7,pass
+BE-005,Backend,accounts,Unit / service,Account security: Refuses to issue token without session version,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.RefusesToIssueTokenWithoutSessionVersion,burito7,pass
+BE-006,Backend,accounts,Unit / service,Account security: Accepts legacy v1 tokens until expiry without version,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.AcceptsLegacyV1TokensUntilExpiryWithoutVersion,burito7,pass
+BE-007,Backend,accounts,Unit / service,Account security: Rejects signed tokens with bad version fields,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.RejectsSignedTokensWithBadVersionFields,burito7,pass
+BE-008,Backend,accounts,Unit / service,Account security: Rejects expired token,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.RejectsExpiredToken,burito7,pass
+BE-009,Backend,accounts,Unit / service,Account security: Rejects wrong secret,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.RejectsWrongSecret,burito7,pass
+BE-010,Backend,accounts,Unit / service,Account security: Rejects tampered payload,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.RejectsTamperedPayload,burito7,pass
+BE-011,Backend,accounts,Unit / service,Account security: Rejects malformed tokens,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.RejectsMalformedTokens,burito7,pass
+BE-012,Backend,accounts,Unit / service,Account security: Refuses short secret,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.RefusesShortSecret,burito7,pass
+BE-013,Backend,accounts,Unit / service,Account security: Random tokens are unique and hash is stable,backend/tests/accounts/AccountSecurityTest.cc,AccountSecurityTest.RandomTokensAreUniqueAndHashIsStable,burito7,pass
+BE-014,Backend,accounts,Unit / service,Rate limiter: Blocks after limit until window ends,backend/tests/accounts/AccountSecurityTest.cc,RateLimiterTest.BlocksAfterLimitUntilWindowEnds,burito7,pass
+BE-015,Backend,accounts,Unit / service,Rate limiter: Reset clears key,backend/tests/accounts/AccountSecurityTest.cc,RateLimiterTest.ResetClearsKey,burito7,pass
+BE-016,Backend,accounts,Unit / service,Account service: Register normalises and never stores plaintext,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.RegisterNormalisesAndNeverStoresPlaintext,burito7,pass
+BE-017,Backend,accounts,Unit / service,Account service: Register validates input,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.RegisterValidatesInput,burito7,pass
+BE-018,Backend,accounts,Unit / service,Account service: Emails with control characters are rejected,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.EmailsWithControlCharactersAreRejected,burito7,pass
+BE-019,Backend,accounts,Unit / service,Account service: Duplicate email is a generic conflict,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.DuplicateEmailIsAGenericConflict,burito7,pass
+BE-020,Backend,accounts,Unit / service,Account service: Login succeeds with correct password,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.LoginSucceedsWithCorrectPassword,burito7,pass
+BE-021,Backend,accounts,Unit / service,Account service: Login failures use the same message,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.LoginFailuresUseTheSameMessage,burito7,pass
+BE-022,Backend,accounts,Unit / service,Account service: Update profile validates area and interests,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.UpdateProfileValidatesAreaAndInterests,burito7,pass
+BE-023,Backend,accounts,Unit / service,Account service: Public profile respects privacy and hides email,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.PublicProfileRespectsPrivacyAndHidesEmail,burito7,pass
+BE-024,Backend,accounts,Unit / service,Account service: Current user json never contains hash,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.CurrentUserJsonNeverContainsHash,burito7,pass
+BE-025,Backend,accounts,Unit / service,Account service: Password reset token is hashed and single use,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.PasswordResetTokenIsHashedAndSingleUse,burito7,pass
+BE-026,Backend,accounts,Unit / service,Account service: Password reset for unknown email is silent,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.PasswordResetForUnknownEmailIsSilent,burito7,pass
+BE-027,Backend,accounts,Unit / service,Account service: Owner summaries contain only display names,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.OwnerSummariesContainOnlyDisplayNames,burito7,pass
+BE-028,Backend,accounts,Unit / service,Account service: Sessions carry the stored version,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.SessionsCarryTheStoredVersion,burito7,pass
+BE-029,Backend,accounts,Unit / service,Account service: Logout ends every session of the account,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.LogoutEndsEverySessionOfTheAccount,burito7,pass
+BE-030,Backend,accounts,Unit / service,Account service: Revoked or invalid token cannot end newer sessions,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.RevokedOrInvalidTokenCannotEndNewerSessions,burito7,pass
+BE-031,Backend,accounts,Unit / service,Account service: Password reset ends existing sessions,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.PasswordResetEndsExistingSessions,burito7,pass
+BE-032,Backend,accounts,Unit / service,Account service: Failed password reset keeps sessions,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.FailedPasswordResetKeepsSessions,burito7,pass
+BE-033,Backend,accounts,Unit / service,Account service: Session checks are cached briefly,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.SessionChecksAreCachedBriefly,burito7,pass
+BE-034,Backend,accounts,Unit / service,Account service: Session of deleted user is not current,backend/tests/accounts/AccountServiceTest.cc,AccountServiceTest.SessionOfDeletedUserIsNotCurrent,burito7,pass
+BE-035,Backend,accounts,Unit / service,Session version cache: Expires and never goes backwards,backend/tests/accounts/AccountServiceTest.cc,SessionVersionCacheTest.ExpiresAndNeverGoesBackwards,burito7,pass
+BE-036,Backend,catalog,Unit / service,Catalog service: Create trims input and defaults to owners area,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.CreateTrimsInputAndDefaultsToOwnersArea,burito7,pass
+BE-037,Backend,catalog,Unit / service,Catalog service: Create rejects invalid values,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.CreateRejectsInvalidValues,burito7,pass
+BE-038,Backend,catalog,Unit / service,Catalog service: Only the owner can change a listing,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.OnlyTheOwnerCanChangeAListing,burito7,pass
+BE-039,Backend,catalog,Unit / service,Catalog service: Reserved copy is locked,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.ReservedCopyIsLocked,burito7,pass
+BE-040,Backend,catalog,Unit / service,Catalog service: Withdraw and relist,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.WithdrawAndRelist,burito7,pass
+BE-041,Backend,catalog,Unit / service,Catalog service: Owner can open own withdrawn listing others cannot,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.OwnerCanOpenOwnWithdrawnListingOthersCannot,burito7,pass
+BE-042,Backend,catalog,Unit / service,Catalog service: Deleted listing disappears,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.DeletedListingDisappears,burito7,pass
+BE-043,Backend,catalog,Unit / service,Catalog service: Detects image type from magic bytes,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.DetectsImageTypeFromMagicBytes,burito7,pass
+BE-044,Backend,catalog,Unit / service,Catalog service: Photo rules,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.PhotoRules,burito7,pass
+BE-045,Backend,catalog,Unit / service,Catalog service: Photo ids are random uuids,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.PhotoIdsAreRandomUuids,burito7,pass
+BE-046,Backend,catalog,Unit / service,Catalog service: Delete photo only on own copy,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.DeletePhotoOnlyOnOwnCopy,burito7,pass
+BE-047,Backend,catalog,Unit / service,Catalog service: Search validates filters and paging,backend/tests/catalog/CatalogServiceTest.cc,CatalogServiceTest.SearchValidatesFiltersAndPaging,burito7,pass
+BE-048,Backend,common,Unit / service,Api error: Every code has the spec name and status,backend/tests/common/ApiErrorTest.cc,ApiErrorTest.EveryCodeHasTheSpecNameAndStatus,Amna,pass
+BE-049,Backend,common,Unit / service,Api error: Keeps code and reader message,backend/tests/common/ApiErrorTest.cc,ApiErrorTest.KeepsCodeAndReaderMessage,Amna,pass
+BE-050,Backend,common,Unit / service,Api error: Data response wraps in data envelope,backend/tests/common/ApiErrorTest.cc,ApiErrorTest.DataResponseWrapsInDataEnvelope,Amna,pass
+BE-051,Backend,common,Unit / service,Api error: Data response defaults to200,backend/tests/common/ApiErrorTest.cc,ApiErrorTest.DataResponseDefaultsTo200,Amna,pass
+BE-052,Backend,common,Unit / service,Api error: Api error becomes error envelope,backend/tests/common/ApiErrorTest.cc,ApiErrorTest.ApiErrorBecomesErrorEnvelope,Amna,pass
+BE-053,Backend,common,Unit / service,Api error: Unknown exceptions never leak details,backend/tests/common/ApiErrorTest.cc,ApiErrorTest.UnknownExceptionsNeverLeakDetails,Amna,pass
+BE-054,Backend,common,Unit / service,Api error: Error body matches the spec shape,backend/tests/common/ApiErrorTest.cc,ApiErrorTest.ErrorBodyMatchesTheSpecShape,Amna,pass
+BE-055,Backend,common,Unit / service,Config: Loads defaults from minimal environment,backend/tests/common/ConfigTest.cc,ConfigTest.LoadsDefaultsFromMinimalEnvironment,Amna,pass
+BE-056,Backend,common,Unit / service,Config: Reads every override,backend/tests/common/ConfigTest.cc,ConfigTest.ReadsEveryOverride,Amna,pass
+BE-057,Backend,common,Unit / service,Config: Reports every missing required setting,backend/tests/common/ConfigTest.cc,ConfigTest.ReportsEveryMissingRequiredSetting,Amna,pass
+BE-058,Backend,common,Unit / service,Config: Rejects short secret without printing it,backend/tests/common/ConfigTest.cc,ConfigTest.RejectsShortSecretWithoutPrintingIt,Amna,pass
+BE-059,Backend,common,Unit / service,Config: Rejects wildcard or path origins,backend/tests/common/ConfigTest.cc,ConfigTest.RejectsWildcardOrPathOrigins,Amna,pass
+BE-060,Backend,common,Unit / service,Config: Rejects out of range or malformed numbers,backend/tests/common/ConfigTest.cc,ConfigTest.RejectsOutOfRangeOrMalformedNumbers,Amna,pass
+BE-061,Backend,common,Unit / service,Config: Bool accepts common spellings only,backend/tests/common/ConfigTest.cc,ConfigTest.BoolAcceptsCommonSpellingsOnly,Amna,pass
+BE-062,Backend,common,Unit / service,Config: Empty values count as unset,backend/tests/common/ConfigTest.cc,ConfigTest.EmptyValuesCountAsUnset,Amna,pass
+BE-063,Backend,common,Unit / service,Json utils: Utf8 length counts characters not bytes,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.Utf8LengthCountsCharactersNotBytes,Amna,pass
+BE-064,Backend,common,Unit / service,Json utils: Utf8 length rejects malformed bytes,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.Utf8LengthRejectsMalformedBytes,Amna,pass
+BE-065,Backend,common,Unit / service,Json utils: Trim removes outer whitespace only,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.TrimRemovesOuterWhitespaceOnly,Amna,pass
+BE-066,Backend,common,Unit / service,Json utils: Require string trims and returns,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.RequireStringTrimsAndReturns,Amna,pass
+BE-067,Backend,common,Unit / service,Json utils: Require string rejects missing wrong type and blank,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.RequireStringRejectsMissingWrongTypeAndBlank,Amna,pass
+BE-068,Backend,common,Unit / service,Json utils: Require string enforces length in characters,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.RequireStringEnforcesLengthInCharacters,Amna,pass
+BE-069,Backend,common,Unit / service,Json utils: Require string rejects control characters unless newlines allowed,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.RequireStringRejectsControlCharactersUnlessNewlinesAllowed,Amna,pass
+BE-070,Backend,common,Unit / service,Json utils: Require string rejects invalid utf8,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.RequireStringRejectsInvalidUtf8,Amna,pass
+BE-071,Backend,common,Unit / service,Json utils: Optional string treats absent and null as empty,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.OptionalStringTreatsAbsentAndNullAsEmpty,Amna,pass
+BE-072,Backend,common,Unit / service,Json utils: Require int checks type and range,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.RequireIntChecksTypeAndRange,Amna,pass
+BE-073,Backend,common,Unit / service,Json utils: Optional int and bool,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.OptionalIntAndBool,Amna,pass
+BE-074,Backend,common,Unit / service,Json utils: Require enum accepts only listed values,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.RequireEnumAcceptsOnlyListedValues,Amna,pass
+BE-075,Backend,common,Unit / service,Json utils: Non object input is a client error,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.NonObjectInputIsAClientError,Amna,pass
+BE-076,Backend,common,Unit / service,Json utils: Require object body accepts objects only,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.RequireObjectBodyAcceptsObjectsOnly,Amna,pass
+BE-077,Backend,common,Unit / service,Json utils: Pagination defaults match the spec,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.PaginationDefaultsMatchTheSpec,Amna,pass
+BE-078,Backend,common,Unit / service,Json utils: Pagination reads query parameters,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.PaginationReadsQueryParameters,Amna,pass
+BE-079,Backend,common,Unit / service,Json utils: Pagination rejects out of range or malformed values,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.PaginationRejectsOutOfRangeOrMalformedValues,Amna,pass
+BE-080,Backend,common,Unit / service,Json utils: Page json has the spec fields,backend/tests/common/JsonUtilsTest.cc,JsonUtilsTest.PageJsonHasTheSpecFields,Amna,pass
+BE-081,Backend,common,Unit / service,Uuid: Generates canonical version4,backend/tests/common/UuidTest.cc,UuidTest.GeneratesCanonicalVersion4,Amna,pass
+BE-082,Backend,common,Unit / service,Uuid: Generated ids are unique,backend/tests/common/UuidTest.cc,UuidTest.GeneratedIdsAreUnique,Amna,pass
+BE-083,Backend,common,Unit / service,Uuid: Validates canonical form only,backend/tests/common/UuidTest.cc,UuidTest.ValidatesCanonicalFormOnly,Amna,pass
+BE-084,Backend,matching,Unit / service,Satisfies: Title wish needs same title ignoring case and spaces,backend/tests/matching/CycleFinderTest.cc,SatisfiesTest.TitleWishNeedsSameTitleIgnoringCaseAndSpaces,Amna,pass
+BE-085,Backend,matching,Unit / service,Satisfies: Title wish checks author only when given,backend/tests/matching/CycleFinderTest.cc,SatisfiesTest.TitleWishChecksAuthorOnlyWhenGiven,Amna,pass
+BE-086,Backend,matching,Unit / service,Satisfies: Interest wish needs same genre,backend/tests/matching/CycleFinderTest.cc,SatisfiesTest.InterestWishNeedsSameGenre,Amna,pass
+BE-087,Backend,matching,Unit / service,Satisfies: Language and minimum condition are thresholds,backend/tests/matching/CycleFinderTest.cc,SatisfiesTest.LanguageAndMinimumConditionAreThresholds,Amna,pass
+BE-088,Backend,matching,Unit / service,Satisfies: Never your own book,backend/tests/matching/CycleFinderTest.cc,SatisfiesTest.NeverYourOwnBook,Amna,pass
+BE-089,Backend,matching,Unit / service,Best leg: Prefers exact title then priority then condition,backend/tests/matching/CycleFinderTest.cc,BestLegTest.PrefersExactTitleThenPriorityThenCondition,Amna,pass
+BE-090,Backend,matching,Unit / service,Cycle finder: Finds the three way cycle when no direct swap works,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.FindsTheThreeWayCycleWhenNoDirectSwapWorks,Amna,pass
+BE-091,Backend,matching,Unit / service,Cycle finder: Finds two way swaps,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.FindsTwoWaySwaps,Amna,pass
+BE-092,Backend,matching,Unit / service,Cycle finder: No cycle when one reader wants nothing,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.NoCycleWhenOneReaderWantsNothing,Amna,pass
+BE-093,Backend,matching,Unit / service,Cycle finder: Never searches longer than three,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.NeverSearchesLongerThanThree,Amna,pass
+BE-094,Backend,matching,Unit / service,Cycle finder: Every reader gives and receives exactly one distinct copy,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.EveryReaderGivesAndReceivesExactlyOneDistinctCopy,Amna,pass
+BE-095,Backend,matching,Unit / service,Cycle finder: Dedupe key is the same wherever the search starts,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.DedupeKeyIsTheSameWhereverTheSearchStarts,Amna,pass
+BE-096,Backend,matching,Unit / service,Cycle finder: Dedupe key rotates so lowest id comes first,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.DedupeKeyRotatesSoLowestIdComesFirst,Amna,pass
+BE-097,Backend,matching,Unit / service,Cycle finder: All cycles lists each swap once,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.AllCyclesListsEachSwapOnce,Amna,pass
+BE-098,Backend,matching,Unit / service,Cycle finder: Three way search stops at the limit,backend/tests/matching/CycleFinderTest.cc,CycleFinderTest.ThreeWaySearchStopsAtTheLimit,Amna,pass
+BE-099,Backend,matching,Unit / service,Match explainer: Explains each hand over in plain language,backend/tests/matching/MatchExplainerTest.cc,MatchExplainerTest.ExplainsEachHandOverInPlainLanguage,Amna,pass
+BE-100,Backend,matching,Unit / service,Match explainer: Speaks to the viewer as you,backend/tests/matching/MatchExplainerTest.cc,MatchExplainerTest.SpeaksToTheViewerAsYou,Amna,pass
+BE-101,Backend,matching,Unit / service,Match explainer: Three way summary explains why no direct swap,backend/tests/matching/MatchExplainerTest.cc,MatchExplainerTest.ThreeWaySummaryExplainsWhyNoDirectSwap,Amna,pass
+BE-102,Backend,matching,Unit / service,Match explainer: Two way summary,backend/tests/matching/MatchExplainerTest.cc,MatchExplainerTest.TwoWaySummary,Amna,pass
+BE-103,Backend,matching,Unit / service,Match explainer: Uses only display names and a fallback for unknown readers,backend/tests/matching/MatchExplainerTest.cc,MatchExplainerTest.UsesOnlyDisplayNamesAndAFallbackForUnknownReaders,Amna,pass
+BE-104,Backend,matching,Unit / service,Days since epoch: Parses iso dates,backend/tests/matching/MatchRankerTest.cc,DaysSinceEpochTest.ParsesIsoDates,Amna,pass
+BE-105,Backend,matching,Unit / service,Match ranker: Two way ranks above an equivalent three way,backend/tests/matching/MatchRankerTest.cc,MatchRankerTest.TwoWayRanksAboveAnEquivalentThreeWay,Amna,pass
+BE-106,Backend,matching,Unit / service,Match ranker: Exact titles rank above broad interests,backend/tests/matching/MatchRankerTest.cc,MatchRankerTest.ExactTitlesRankAboveBroadInterests,Amna,pass
+BE-107,Backend,matching,Unit / service,Match ranker: Same exchange area ranks higher,backend/tests/matching/MatchRankerTest.cc,MatchRankerTest.SameExchangeAreaRanksHigher,Amna,pass
+BE-108,Backend,matching,Unit / service,Match ranker: Longer waiting wishes rank higher,backend/tests/matching/MatchRankerTest.cc,MatchRankerTest.LongerWaitingWishesRankHigher,Amna,pass
+BE-109,Backend,matching,Unit / service,Match ranker: Who the readers are does not change the score,backend/tests/matching/MatchRankerTest.cc,MatchRankerTest.WhoTheReadersAreDoesNotChangeTheScore,Amna,pass
+BE-110,Backend,matching,Unit / service,Match ranker: Ties are broken by dedupe key not input order,backend/tests/matching/MatchRankerTest.cc,MatchRankerTest.TiesAreBrokenByDedupeKeyNotInputOrder,Amna,pass
+BE-111,Backend,matching,Performance,Matching performance: One readers matches within five seconds,backend/tests/matching/MatchingPerformanceTest.cc,MatchingPerformanceTest.OneReadersMatchesWithinFiveSeconds,Amna,pass
+BE-112,Backend,matching,Performance,Matching performance: Background run finishes well within its interval,backend/tests/matching/MatchingPerformanceTest.cc,MatchingPerformanceTest.BackgroundRunFinishesWellWithinItsInterval,Amna,pass
+BE-113,Backend,matching,Unit / service,Matching service: Each participant sees the same swap from their side,backend/tests/matching/MatchingServiceTest.cc,MatchingServiceTest.EachParticipantSeesTheSameSwapFromTheirSide,Amna,pass
+BE-114,Backend,matching,Unit / service,Matching service: Only participants can open a swap,backend/tests/matching/MatchingServiceTest.cc,MatchingServiceTest.OnlyParticipantsCanOpenASwap,Amna,pass
+BE-115,Backend,matching,Unit / service,Matching service: Withdrawn books and found wishes drop out,backend/tests/matching/MatchingServiceTest.cc,MatchingServiceTest.WithdrawnBooksAndFoundWishesDropOut,Amna,pass
+BE-116,Backend,matching,Unit / service,Matching service: Pages through suggestions,backend/tests/matching/MatchingServiceTest.cc,MatchingServiceTest.PagesThroughSuggestions,Amna,pass
+BE-117,Backend,matching,Unit / service,Matching service: Recommends from interests and wishes,backend/tests/matching/MatchingServiceTest.cc,MatchingServiceTest.RecommendsFromInterestsAndWishes,Amna,pass
+BE-118,Backend,matching,Unit / service,Matching service: Job records each swap once and notifies each reader once,backend/tests/matching/MatchingServiceTest.cc,MatchingServiceTest.JobRecordsEachSwapOnceAndNotifiesEachReaderOnce,Amna,pass
+BE-119,Backend,matching,Unit / service,Recommender: Wished title comes first then wished genre then profile interest,backend/tests/matching/RecommenderTest.cc,RecommenderTest.WishedTitleComesFirstThenWishedGenreThenProfileInterest,Amna,pass
+BE-120,Backend,matching,Unit / service,Recommender: Never recommends your own books or irrelevant ones,backend/tests/matching/RecommenderTest.cc,RecommenderTest.NeverRecommendsYourOwnBooksOrIrrelevantOnes,Amna,pass
+BE-121,Backend,matching,Unit / service,Recommender: Uses past exchanges when there are some,backend/tests/matching/RecommenderTest.cc,RecommenderTest.UsesPastExchangesWhenThereAreSome,Amna,pass
+BE-122,Backend,matching,Unit / service,Recommender: New readers without history still get recommendations,backend/tests/matching/RecommenderTest.cc,RecommenderTest.NewReadersWithoutHistoryStillGetRecommendations,Amna,pass
+BE-123,Backend,matching,Unit / service,Recommender: Mentions nearby books,backend/tests/matching/RecommenderTest.cc,RecommenderTest.MentionsNearbyBooks,Amna,pass
+BE-124,Backend,middleware,Unit / service,Filters: Auth filter accepts token from accounts module,backend/tests/middleware/FiltersTest.cc,FiltersTest.AuthFilterAcceptsTokenFromAccountsModule,burito7,pass
+BE-125,Backend,middleware,Unit / service,Filters: Auth filter rejects missing expired forged or foreign tokens,backend/tests/middleware/FiltersTest.cc,FiltersTest.AuthFilterRejectsMissingExpiredForgedOrForeignTokens,burito7,pass
+BE-126,Backend,middleware,Unit / service,Filters: Auth filter rejects revoked sessions,backend/tests/middleware/FiltersTest.cc,FiltersTest.AuthFilterRejectsRevokedSessions,burito7,pass
+BE-127,Backend,middleware,Unit / service,Filters: Auth filter fails closed when the check fails,backend/tests/middleware/FiltersTest.cc,FiltersTest.AuthFilterFailsClosedWhenTheCheckFails,burito7,pass
+BE-128,Backend,middleware,Unit / service,Filters: Auth filter waits for an async answer,backend/tests/middleware/FiltersTest.cc,FiltersTest.AuthFilterWaitsForAnAsyncAnswer,burito7,pass
+BE-129,Backend,middleware,Unit / service,Filters: Auth filter rejects versioned tokens without a validator,backend/tests/middleware/FiltersTest.cc,FiltersTest.AuthFilterRejectsVersionedTokensWithoutAValidator,burito7,pass
+BE-130,Backend,middleware,Unit / service,Filters: Auth filter accepts legacy v1 tokens without a version check,backend/tests/middleware/FiltersTest.cc,FiltersTest.AuthFilterAcceptsLegacyV1TokensWithoutAVersionCheck,burito7,pass
+BE-131,Backend,middleware,Unit / service,Filters: Auth filter rejects everything when not configured,backend/tests/middleware/FiltersTest.cc,FiltersTest.AuthFilterRejectsEverythingWhenNotConfigured,burito7,pass
+BE-132,Backend,middleware,Unit / service,Filters: Role filter allows only moderators,backend/tests/middleware/FiltersTest.cc,FiltersTest.RoleFilterAllowsOnlyModerators,burito7,pass
+BE-133,Backend,middleware,Unit / service,Filters: Participant filter lets only participants through,backend/tests/middleware/FiltersTest.cc,FiltersTest.ParticipantFilterLetsOnlyParticipantsThrough,burito7,pass
+BE-134,Backend,wishlist_search,Unit / service,Wishlist search service: Adds title and interest entries,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishlistSearchServiceTest.AddsTitleAndInterestEntries,burito7,pass
+BE-135,Backend,wishlist_search,Unit / service,Wishlist search service: Rejects invalid entries,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishlistSearchServiceTest.RejectsInvalidEntries,burito7,pass
+BE-136,Backend,wishlist_search,Unit / service,Wishlist search service: Rejects duplicates,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishlistSearchServiceTest.RejectsDuplicates,burito7,pass
+BE-137,Backend,wishlist_search,Unit / service,Wishlist search service: Enforces list limit,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishlistSearchServiceTest.EnforcesListLimit,burito7,pass
+BE-138,Backend,wishlist_search,Unit / service,Wishlist search service: Cannot remove someone elses entry,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishlistSearchServiceTest.CannotRemoveSomeoneElsesEntry,burito7,pass
+BE-139,Backend,wishlist_search,Unit / service,Wishlist search service: New entries default to medium priority,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishlistSearchServiceTest.NewEntriesDefaultToMediumPriority,burito7,pass
+BE-140,Backend,wishlist_search,Unit / service,Wishlist search service: Changes priority and toggles got it,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishlistSearchServiceTest.ChangesPriorityAndTogglesGotIt,burito7,pass
+BE-141,Backend,wishlist_search,Unit / service,Wishlist search service: Rejects bad updates,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishlistSearchServiceTest.RejectsBadUpdates,burito7,pass
+BE-142,Backend,wishlist_search,Unit / service,Wish item json: Parses updates,backend/tests/wishlist_search/WishlistSearchServiceTest.cc,WishItemJson.ParsesUpdates,burito7,pass
+FE-001,Frontend,api,Unit,auth > register posts the details and returns the user,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-002,Frontend,api,Unit,auth > login failure does not trigger the session-expired handler,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-003,Frontend,api,Unit,auth > getCurrentUser on a fresh visit rejects without the handler,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-004,Frontend,api,Unit,auth > logout posts and resolves with nothing,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-005,Frontend,api,Unit,auth > never reads or writes browser storage,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-006,Frontend,api,Unit,auth > password reset request resolves on 202,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-007,Frontend,api,Unit,auth > password reset confirm sends token and new password,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-008,Frontend,api,Unit,auth > lists meeting areas,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-009,Frontend,api,Unit,auth > updateProfile patches /users/me with only the fields given,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-010,Frontend,api,Unit,auth > getPublicProfile encodes the id into the path,frontend/src/api/auth.test.ts,auth.test.ts,Nujood Bahlool,pass
+FE-011,Frontend,api,Unit,books > createBook posts the listing,frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-012,Frontend,api,Unit,"books > getBook, updateBook and deleteBook use the copy path",frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-013,Frontend,api,Unit,books > withdraw and relist post to their own paths,frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-014,Frontend,api,Unit,books > a CONFLICT (for example a reserved copy) reaches the caller,frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-015,Frontend,api,Unit,books > listMyBooks passes pagination,frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-016,Frontend,api,Unit,books > searchBooks sends only the filters that are set,frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-017,Frontend,api,Unit,"photos > uploads the file as multipart field ""photo""",frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-018,Frontend,api,Unit,photos > refuses non-JPEG/PNG files without calling the server,frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-019,Frontend,api,Unit,photos > refuses files over 5 MB without calling the server,frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-020,Frontend,api,Unit,photos > deleteBookPhoto targets the photo path,frontend/src/api/books.test.ts,books.test.ts,Nujood Bahlool,pass
+FE-021,Frontend,api,Unit,request basics > always sends credentials and asks for JSON,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-022,Frontend,api,Unit,request basics > returns the unwrapped data field,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-023,Frontend,api,Unit,request basics > sends JSON bodies with a content type,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-024,Frontend,api,Unit,request basics > resolves to undefined for 204 and 202 answers,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-025,Frontend,api,Unit,request basics > treats a 200 without a data field as an error,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-026,Frontend,api,Unit,request basics > does not set Content-Type for multipart bodies,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-027,Frontend,api,Unit,"query strings > leaves out empty, null and undefined values and encodes the rest",frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-028,Frontend,api,Unit,query strings > adds no question mark when there is nothing to send,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-029,Frontend,api,Unit,errors > maps a server error to ApiError,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-030,Frontend,api,Unit,errors > keeps Retry-After on rate-limit errors,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-031,Frontend,api,Unit,errors > never surfaces a non-JSON error page,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-032,Frontend,api,Unit,errors > falls back to the status when the code is unknown,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-033,Frontend,api,Unit,errors > reports a network failure as NETWORK_ERROR,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-034,Frontend,api,Unit,errors > rethrows aborts untouched so callers can ignore them,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-035,Frontend,api,Unit,unauthorized handler > runs on 401 and still throws,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-036,Frontend,api,Unit,unauthorized handler > is skipped when the caller expects a 401,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-037,Frontend,api,Unit,unauthorized handler > does not run for other statuses,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-038,Frontend,api,Unit,unauthorized handler > cannot hide the real error if the handler itself throws,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-039,Frontend,api,Unit,base URL and helpers > uses VITE_API_URL when set and trims trailing slashes,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-040,Frontend,api,Unit,base URL and helpers > encodes path segments,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-041,Frontend,api,Unit,base URL and helpers > assetUrl keeps same-origin paths and rejects anything else,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-042,Frontend,api,Unit,base URL and helpers > assetUrl adds the API origin when the API is on another host,frontend/src/api/client.test.ts,client.test.ts,Nujood Bahlool,pass
+FE-043,Frontend,api,Unit,matches > lists your swaps with paging and credentials,frontend/src/api/matches.test.ts,matches.test.ts,Amna,pass
+FE-044,Frontend,api,Unit,matches > gets one swap by id,frontend/src/api/matches.test.ts,matches.test.ts,Amna,pass
+FE-045,Frontend,api,Unit,matches > refuses ids that cannot be swap ids without calling the server,frontend/src/api/matches.test.ts,matches.test.ts,Amna,pass
+FE-046,Frontend,api,Unit,matches > passes a 404 from the server through,frontend/src/api/matches.test.ts,matches.test.ts,Amna,pass
+FE-047,Frontend,api,Unit,matches > lists recommendations,frontend/src/api/matches.test.ts,matches.test.ts,Amna,pass
+FE-048,Frontend,api,Unit,wishlist > lists entries,frontend/src/api/wishlist.test.ts,wishlist.test.ts,Nujood Bahlool,pass
+FE-049,Frontend,api,Unit,wishlist > adds a title entry,frontend/src/api/wishlist.test.ts,wishlist.test.ts,Nujood Bahlool,pass
+FE-050,Frontend,api,Unit,wishlist > adds an interest entry,frontend/src/api/wishlist.test.ts,wishlist.test.ts,Nujood Bahlool,pass
+FE-051,Frontend,api,Unit,wishlist > a duplicate entry surfaces as CONFLICT,frontend/src/api/wishlist.test.ts,wishlist.test.ts,Nujood Bahlool,pass
+FE-052,Frontend,api,Unit,wishlist > removes an entry,frontend/src/api/wishlist.test.ts,wishlist.test.ts,Nujood Bahlool,pass
+FE-053,Frontend,api,Unit,wishlist > changes priority and marks an entry found,frontend/src/api/wishlist.test.ts,wishlist.test.ts,Nujood Bahlool,pass
+FE-054,Frontend,components,Page,BookForm > clears each error once that field is fixed,frontend/src/components/books/BookForm.test.tsx,BookForm.test.tsx,burito7,pass
+FE-055,Frontend,context,Page,AuthProvider > asks the server who is logged in on start,frontend/src/context/AuthContext.test.tsx,AuthContext.test.tsx,burito7,pass
+FE-056,Frontend,context,Page,AuthProvider > treats a 401 as logged out,frontend/src/context/AuthContext.test.tsx,AuthContext.test.tsx,burito7,pass
+FE-057,Frontend,context,Page,"AuthProvider > logs in, updates the profile and logs out",frontend/src/context/AuthContext.test.tsx,AuthContext.test.tsx,burito7,pass
+FE-058,Frontend,context,Page,AuthProvider > logs out locally even if the server call fails,frontend/src/context/AuthContext.test.tsx,AuthContext.test.tsx,burito7,pass
+FE-059,Frontend,context,Page,AuthProvider > logs out when any request finds the session expired,frontend/src/context/AuthContext.test.tsx,AuthContext.test.tsx,burito7,pass
+FE-060,Frontend,context,Page,AuthProvider > wipes what SwapCycle kept on this device when logging out,frontend/src/context/AuthContext.test.tsx,AuthContext.test.tsx,burito7,pass
+FE-061,Frontend,context,Page,AuthProvider > never stores session data in browser storage,frontend/src/context/AuthContext.test.tsx,AuthContext.test.tsx,burito7,pass
+FE-062,Frontend,context,Page,useAuth > fails loudly outside the provider,frontend/src/context/AuthContext.test.tsx,AuthContext.test.tsx,burito7,pass
+FE-063,Frontend,hooks,Unit,useAsync > loads and exposes data,frontend/src/hooks/useAsync.test.ts,useAsync.test.ts,burito7,pass
+FE-064,Frontend,hooks,Unit,useAsync > ignores a slow older response once a newer request has started,frontend/src/hooks/useAsync.test.ts,useAsync.test.ts,burito7,pass
+FE-065,Frontend,hooks,Unit,useAsync > captures errors and can reload,frontend/src/hooks/useAsync.test.ts,useAsync.test.ts,burito7,pass
+FE-066,Frontend,pages,Page,Login > validates before calling the server,frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-067,Frontend,pages,Page,Login > clears a field error as soon as the reader fixes that field,frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-068,Frontend,pages,Page,Login > shows the generic server message on bad credentials,frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-069,Frontend,pages,Page,Login > returns to the page the reader came from,frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-070,Frontend,pages,Page,Login > never follows an off-site return path,frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-071,Frontend,pages,Page,Login > toggles password visibility with an accessible button,frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-072,Frontend,pages,Page,Login > shows social sign-in as not yet available,frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-073,Frontend,pages,Page,Register > checks the password length and then creates the account,frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-074,Frontend,pages,Page,"Onboarding > saves interests, meeting area and privacy, then offers next steps",frontend/src/pages/auth/auth.test.tsx,auth.test.tsx,burito7,pass
+FE-075,Frontend,pages,Page,SuggestedMatches > shows each swap with what you give and get,frontend/src/pages/matches/matches.test.tsx,matches.test.tsx,Amna,pass
+FE-076,Frontend,pages,Page,SuggestedMatches > explains what to do when there are no swaps,frontend/src/pages/matches/matches.test.tsx,matches.test.tsx,Amna,pass
+FE-077,Frontend,pages,Page,SuggestedMatches > shows a readable error,frontend/src/pages/matches/matches.test.tsx,matches.test.tsx,Amna,pass
+FE-078,Frontend,pages,Page,SuggestedMatches > pages through swaps,frontend/src/pages/matches/matches.test.tsx,matches.test.tsx,Amna,pass
+FE-079,Frontend,pages,Page,SuggestedMatches > shows recommendations with their reason,frontend/src/pages/matches/matches.test.tsx,matches.test.tsx,Amna,pass
+FE-080,Frontend,pages,Page,MatchDetails > lists every hand-over with its reasons,frontend/src/pages/matches/matches.test.tsx,matches.test.tsx,Amna,pass
+FE-081,Frontend,pages,Page,MatchDetails > says plainly when a swap is no longer available,frontend/src/pages/matches/matches.test.tsx,matches.test.tsx,Amna,pass
+FE-082,Frontend,pages,Page,"MatchDetails > renders reader text as text, never as HTML",frontend/src/pages/matches/matches.test.tsx,matches.test.tsx,Amna,pass
+FE-083,Frontend,pages,Page,List a book draft > keeps typed details across visits and can be discarded,frontend/src/pages/persistence.test.tsx,persistence.test.tsx,burito7,pass
+FE-084,Frontend,pages,Page,List a book draft > does not offer another account’s draft,frontend/src/pages/persistence.test.tsx,persistence.test.tsx,burito7,pass
+FE-085,Frontend,pages,Page,Wish item draft > restores the draft and clears it once the item is added,frontend/src/pages/persistence.test.tsx,persistence.test.tsx,burito7,pass
+FE-086,Frontend,pages,Page,Search memory > brings back the last filters when the search page opens without any,frontend/src/pages/persistence.test.tsx,persistence.test.tsx,burito7,pass
+FE-087,Frontend,pages,Page,Search memory > leaves links that already carry filters alone,frontend/src/pages/persistence.test.tsx,persistence.test.tsx,burito7,pass
+FE-088,Frontend,pages,Page,Search memory > lists recent searches on the home page and forgets them on request,frontend/src/pages/persistence.test.tsx,persistence.test.tsx,burito7,pass
+FE-089,Frontend,pages,Page,"WishList > shows wanted entries with their priority, and found entries apart",frontend/src/pages/wishlist/wishlist.test.tsx,wishlist.test.tsx,burito7,pass
+FE-090,Frontend,pages,Page,"WishList > ticking ""Got it"" moves the entry to Found, and unticking brings it back",frontend/src/pages/wishlist/wishlist.test.tsx,wishlist.test.tsx,burito7,pass
+FE-091,Frontend,pages,Page,WishList > changing the priority re-sorts the list,frontend/src/pages/wishlist/wishlist.test.tsx,wishlist.test.tsx,burito7,pass
+FE-092,Frontend,pages,Page,WishList > shows the server message when an update fails,frontend/src/pages/wishlist/wishlist.test.tsx,wishlist.test.tsx,burito7,pass
+FE-093,Frontend,pages,Page,AddWishItem > sends the chosen priority (Medium by default),frontend/src/pages/wishlist/wishlist.test.tsx,wishlist.test.tsx,burito7,pass
+FE-094,Frontend,utils,Unit,"storage > reads back what it writes, under a SwapCycle prefix",frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-095,Frontend,utils,Unit,storage > ignores values that are not JSON,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-096,Frontend,utils,Unit,storage > clears only its own keys,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-097,Frontend,utils,Unit,storage > fails quietly when storage is blocked,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-098,Frontend,utils,Unit,"recent searches > keeps typed searches, newest first, without duplicates or page numbers",frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-099,Frontend,utils,Unit,recent searches > does not record filter-only browsing,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-100,Frontend,utils,Unit,recent searches > keeps at most 5,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-101,Frontend,utils,Unit,recent searches > drops tampered entries,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-102,Frontend,utils,Unit,recent searches > describes and links a search,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-103,Frontend,utils,Unit,recent searches > can be cleared,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-104,Frontend,utils,Unit,saved filters > remembers filter choices but not the typed text,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-105,Frontend,utils,Unit,saved filters > forgets them when no filters are set,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-106,Frontend,utils,Unit,drafts > only returns a draft to the account that wrote it,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-107,Frontend,utils,Unit,drafts > expires after a week,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-108,Frontend,utils,Unit,drafts > cleans a stored book draft,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-109,Frontend,utils,Unit,drafts > cleans a stored wish draft,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-110,Frontend,utils,Unit,drafts > can be cleared,frontend/src/utils/storage.test.ts,storage.test.ts,burito7,pass
+FE-111,Frontend,utils,Unit,"validation > checks email, password and display name like the server",frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-112,Frontend,utils,Unit,"validation > counts characters, not bytes",frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-113,Frontend,utils,Unit,validation > validates book listings,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-114,Frontend,utils,Unit,validation > validates wish list entries by kind,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-115,Frontend,utils,Unit,safeRedirectPath > keeps same-site paths,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-116,Frontend,utils,Unit,safeRedirectPath > rejects //evil.example,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-117,Frontend,utils,Unit,safeRedirectPath > rejects /\evil.example,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-118,Frontend,utils,Unit,safeRedirectPath > rejects https://evil.example,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-119,Frontend,utils,Unit,safeRedirectPath > rejects javascript:alert(1),frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-120,Frontend,utils,Unit,"safeRedirectPath > rejects /a
+b",frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-121,Frontend,utils,Unit,safeRedirectPath > rejects 42,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-122,Frontend,utils,Unit,safeRedirectPath > rejects null,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-123,Frontend,utils,Unit,safeRedirectPath > sends new readers to onboarding,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-124,Frontend,utils,Unit,search params > round-trips valid filters,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-125,Frontend,utils,Unit,search params > drops unknown or malformed values,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-126,Frontend,utils,Unit,search params > caps search text at 100 characters and omits page 1,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-127,Frontend,utils,Unit,errors > shows reader-facing server messages for 4xx,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-128,Frontend,utils,Unit,errors > hides 5xx details and unknown errors,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-129,Frontend,utils,Unit,format > labels enums for readers,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-130,Frontend,utils,Unit,format > formats dates and ignores invalid ones,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-131,Frontend,utils,Unit,option lists > match the API enums,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-132,Frontend,utils,Unit,"wish list order > puts wanted entries first by priority then newest, and found entries last",frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+FE-133,Frontend,utils,Unit,wish list order > labels priorities,frontend/src/utils/utils.test.ts,utils.test.ts,burito7,pass
+API-001,API (end to end),scripts,Smoke,register,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-002,API (end to end),scripts,Smoke,email normalised,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-003,API (end to end),scripts,Smoke,cookie HttpOnly,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-004,API (end to end),scripts,Smoke,register ali,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-005,API (end to end),scripts,Smoke,duplicate email 409,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-006,API (end to end),scripts,Smoke,short password 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-007,API (end to end),scripts,Smoke,wrong password 401,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-008,API (end to end),scripts,Smoke,unknown email 401,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-009,API (end to end),scripts,Smoke,same message,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-010,API (end to end),scripts,Smoke,me without cookie 401,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-011,API (end to end),scripts,Smoke,me,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-012,API (end to end),scripts,Smoke,profile update,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-013,API (end to end),scripts,Smoke,profile reflects update,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-014,API (end to end),scripts,Smoke,interests replaced,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-015,API (end to end),scripts,Smoke,bad area 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-016,API (end to end),scripts,Smoke,public profile hides interests,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-017,API (end to end),scripts,Smoke,create book,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-018,API (end to end),scripts,Smoke,defaults to owner area,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-019,API (end to end),scripts,Smoke,immediate public get,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-020,API (end to end),scripts,Smoke,bad genre 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-021,API (end to end),scripts,Smoke,no auth create 401,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-022,API (end to end),scripts,Smoke,ali edits sara book 404,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-023,API (end to end),scripts,Smoke,ali deletes sara book 404,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-024,API (end to end),scripts,Smoke,edit own,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-025,API (end to end),scripts,Smoke,search q,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-026,API (end to end),scripts,Smoke,search filters,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-027,API (end to end),scripts,Smoke,search min condition excludes,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-028,API (end to end),scripts,Smoke,search injection literal,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-029,API (end to end),scripts,Smoke,search wildcard literal,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-030,API (end to end),scripts,Smoke,search bad pageSize 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-031,API (end to end),scripts,Smoke,search bad page 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-032,API (end to end),scripts,Smoke,png upload (declared jpeg),scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-033,API (end to end),scripts,Smoke,gif rejected 415,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-034,API (end to end),scripts,Smoke,ali uploads to sara 404,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-035,API (end to end),scripts,Smoke,photo served as png,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-036,API (end to end),scripts,Smoke,photo nosniff,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-037,API (end to end),scripts,Smoke,sixth photo 409,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-038,API (end to end),scripts,Smoke,listing has 5 photos,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-039,API (end to end),scripts,Smoke,delete photo,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-040,API (end to end),scripts,Smoke,deleted photo 404,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-041,API (end to end),scripts,Smoke,withdraw,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-042,API (end to end),scripts,Smoke,withdrawn hidden,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-043,API (end to end),scripts,Smoke,withdrawn not in search,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-044,API (end to end),scripts,Smoke,my books shows withdrawn,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-045,API (end to end),scripts,Smoke,relist,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-046,API (end to end),scripts,Smoke,relist again 409,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-047,API (end to end),scripts,Smoke,wish title,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-048,API (end to end),scripts,Smoke,wish duplicate 409,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-049,API (end to end),scripts,Smoke,wish interest,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-050,API (end to end),scripts,Smoke,wish bad 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-051,API (end to end),scripts,Smoke,wish list,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-052,API (end to end),scripts,Smoke,wish default priority,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-053,API (end to end),scripts,Smoke,wish set priority,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-054,API (end to end),scripts,Smoke,wish got it,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-055,API (end to end),scripts,Smoke,wish found sorts last,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-056,API (end to end),scripts,Smoke,wish untick,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-057,API (end to end),scripts,Smoke,wish high sorts first,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-058,API (end to end),scripts,Smoke,wish bad priority 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-059,API (end to end),scripts,Smoke,wish empty update 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-060,API (end to end),scripts,Smoke,ali cannot update sara wish,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-061,API (end to end),scripts,Smoke,ali cannot delete sara wish,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-062,API (end to end),scripts,Smoke,delete wish,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-063,API (end to end),scripts,Smoke,delete book,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-064,API (end to end),scripts,Smoke,deleted book 404,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-065,API (end to end),scripts,Smoke,json 404,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-066,API (end to end),scripts,Smoke,malformed id 404,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-067,API (end to end),scripts,Smoke,non-json body 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-068,API (end to end),scripts,Smoke,cors allowed origin,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-069,API (end to end),scripts,Smoke,cors other origin,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-070,API (end to end),scripts,Smoke,reset request 202,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-071,API (end to end),scripts,Smoke,reset unknown 202,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-072,API (end to end),scripts,Smoke,reset bad token 400,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-073,API (end to end),scripts,Smoke,second device login,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-074,API (end to end),scripts,Smoke,logout clears cookie,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-075,API (end to end),scripts,Smoke,old cookie after logout 401,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-076,API (end to end),scripts,Smoke,other device after logout 401,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-077,API (end to end),scripts,Smoke,replayed logout 204,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-078,API (end to end),scripts,Smoke,login after logout,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-079,API (end to end),scripts,Smoke,replayed logout keeps new session,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-080,API (end to end),scripts,Smoke,plant reset token,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-081,API (end to end),scripts,Smoke,reset confirm 204,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-082,API (end to end),scripts,Smoke,old cookie after reset 401,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-083,API (end to end),scripts,Smoke,old password after reset 401,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-084,API (end to end),scripts,Smoke,login with new password,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-085,API (end to end),scripts,Smoke,new session works,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-086,API (end to end),scripts,Smoke,login rate limited 429,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-087,API (end to end),scripts,Smoke,retry-after header,scripts/api-smoke.sh,api-smoke.sh,burito7,not run
+API-088,API (end to end),scripts,Abuse probe,register p1,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-089,API (end to end),scripts,Abuse probe,register p2,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-090,API (end to end),scripts,Abuse probe,malformed json 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-091,API (end to end),scripts,Abuse probe,array body 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-092,API (end to end),scripts,Abuse probe,wrong types 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-093,API (end to end),scripts,Abuse probe,text/plain body 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-094,API (end to end),scripts,Abuse probe,no body 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-095,API (end to end),scripts,Abuse probe,deeply nested json 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-096,API (end to end),scripts,Abuse probe,deeply nested object 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-097,API (end to end),scripts,Abuse probe,server alive after deep json,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-098,API (end to end),scripts,Abuse probe,control char name 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-099,API (end to end),scripts,Abuse probe,emoji name ok,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-100,API (end to end),scripts,Abuse probe,null byte email 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-101,API (end to end),scripts,Abuse probe,null byte login refused,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-102,API (end to end),scripts,Abuse probe,129-char password 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-103,API (end to end),scripts,Abuse probe,reset junk token 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-104,API (end to end),scripts,Abuse probe,reset unknown email 202,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-105,API (end to end),scripts,Abuse probe,forged cookie 401,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-106,API (end to end),scripts,Abuse probe,profile bad interest 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-107,API (end to end),scripts,Abuse probe,profile huge area id 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-108,API (end to end),scripts,Abuse probe,profile role escalation ignored,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-109,API (end to end),scripts,Abuse probe,public profile bad uuid 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-110,API (end to end),scripts,Abuse probe,public profile unknown 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-111,API (end to end),scripts,Abuse probe,create book,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-112,API (end to end),scripts,Abuse probe,create book anonymous 401,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-113,API (end to end),scripts,Abuse probe,huge title 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-114,API (end to end),scripts,Abuse probe,bad genre 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-115,API (end to end),scripts,Abuse probe,bad language 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-116,API (end to end),scripts,Abuse probe,other user cannot edit 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-117,API (end to end),scripts,Abuse probe,other user cannot delete 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-118,API (end to end),scripts,Abuse probe,other user cannot read own-view 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-119,API (end to end),scripts,Abuse probe,other user cannot withdraw 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-120,API (end to end),scripts,Abuse probe,bad copy id 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-121,API (end to end),scripts,Abuse probe,sql-ish copy id 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-122,API (end to end),scripts,Abuse probe,public book view,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-123,API (end to end),scripts,Abuse probe,upload png 201,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-124,API (end to end),scripts,Abuse probe,upload text as jpg 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-125,API (end to end),scripts,Abuse probe,upload gif 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-126,API (end to end),scripts,Abuse probe,upload svg-as-png 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-127,API (end to end),scripts,Abuse probe,upload >5MB rejected,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-128,API (end to end),scripts,Abuse probe,upload wrong field 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-129,API (end to end),scripts,Abuse probe,upload two files 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-130,API (end to end),scripts,Abuse probe,upload by other user 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-131,API (end to end),scripts,Abuse probe,upload anonymous 401,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-132,API (end to end),scripts,Abuse probe,6th photo rejected,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-133,API (end to end),scripts,Abuse probe,photo traversal 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-134,API (end to end),scripts,Abuse probe,photo traversal 2 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-135,API (end to end),scripts,Abuse probe,photo served,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-136,API (end to end),scripts,Abuse probe,other user cannot delete photo,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-137,API (end to end),scripts,Abuse probe,photo of other copy id 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-138,API (end to end),scripts,Abuse probe,search sql injection safe,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-139,API (end to end),scripts,Abuse probe,search percent not wildcard,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-140,API (end to end),scripts,Abuse probe,search underscore not wildcard,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-141,API (end to end),scripts,Abuse probe,search finds book,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-142,API (end to end),scripts,Abuse probe,search page=0 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-143,API (end to end),scripts,Abuse probe,search pageSize huge 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-144,API (end to end),scripts,Abuse probe,search page=abc 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-145,API (end to end),scripts,Abuse probe,search page overflow 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-146,API (end to end),scripts,Abuse probe,search long q 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-147,API (end to end),scripts,Abuse probe,search bad genre 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-148,API (end to end),scripts,Abuse probe,search bad areaId 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-149,API (end to end),scripts,Abuse probe,search unicode ok,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-150,API (end to end),scripts,Abuse probe,wish add,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-151,API (end to end),scripts,Abuse probe,wish duplicate 409,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-152,API (end to end),scripts,Abuse probe,wish mixed fields 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-153,API (end to end),scripts,Abuse probe,wish bad kind 400,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-154,API (end to end),scripts,Abuse probe,wish delete by other 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-155,API (end to end),scripts,Abuse probe,wish list isolated,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-156,API (end to end),scripts,Abuse probe,create race book,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-157,API (end to end),scripts,Abuse probe,parallel uploads capped at 5,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-158,API (end to end),scripts,Abuse probe,parallel duplicate wishes: one wins,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-159,API (end to end),scripts,Abuse probe,parallel duplicate wishes: rest 409,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-160,API (end to end),scripts,Abuse probe,unknown route json 404,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-161,API (end to end),scripts,Abuse probe,wrong method,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-162,API (end to end),scripts,Abuse probe,body over limit 413,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-163,API (end to end),scripts,Abuse probe,server alive at end,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-164,API (end to end),scripts,Abuse probe,no stack traces or SQL in errors,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-165,API (end to end),scripts,Abuse probe,login per-email limit 429,scripts/api-probe.sh,api-probe.sh,burito7,not run
+API-166,API (end to end),scripts,Abuse probe,Retry-After present,scripts/api-probe.sh,api-probe.sh,burito7,not run
+PERF-001,Performance (real DB),scripts,Timing,"search, no filters",scripts/perf/run-perf.sh,run-perf.sh,Amna,"pass (0.09 s, target 3 s)"
+PERF-002,Performance (real DB),scripts,Timing,"search, text q=title 1",scripts/perf/run-perf.sh,run-perf.sh,Amna,"pass (0.06 s, target 3 s)"
+PERF-003,Performance (real DB),scripts,Timing,"search, author",scripts/perf/run-perf.sh,run-perf.sh,Amna,"pass (0.03 s, target 3 s)"
+PERF-004,Performance (real DB),scripts,Timing,"search, genre + area + cond",scripts/perf/run-perf.sh,run-perf.sh,Amna,"pass (0.02 s, target 3 s)"
+PERF-005,Performance (real DB),scripts,Timing,"search, last page",scripts/perf/run-perf.sh,run-perf.sh,Amna,"pass (0.22 s, target 3 s)"
+PERF-006,Performance (real DB),scripts,Timing,"matches (first, cold cache)",scripts/perf/run-perf.sh,run-perf.sh,Amna,"pass (0.87 s, target 5 s)"
+PERF-007,Performance (real DB),scripts,Timing,"matches, page 2",scripts/perf/run-perf.sh,run-perf.sh,Amna,"pass (0.20 s, target 5 s)"
+PERF-008,Performance (real DB),scripts,Timing,recommendations,scripts/perf/run-perf.sh,run-perf.sh,Amna,"pass (0.10 s, target 5 s)"

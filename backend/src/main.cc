@@ -13,11 +13,13 @@
 
 #include "common/ApiError.h"
 #include "common/Config.h"
+#include "jobs/MatchingJob.h"
 #include "middleware/AuthFilter.h"
 #include "modules/accounts/AccountController.h"
 #include "modules/accounts/AccountSecurity.h"
 #include "modules/accounts/AccountSessionValidator.h"
 #include "modules/catalog/CatalogController.h"
+#include "modules/matching/MatchingController.h"
 #include "modules/wishlist_search/WishlistSearchController.h"
 
 namespace {
@@ -93,6 +95,11 @@ int main() {
         std::make_shared<catalog::FilePhotoStore>(config.uploadDir + "/books"), accountService);
     auto wishlistService = std::make_shared<wishlist_search::WishlistSearchService>(
         std::make_shared<wishlist_search::PostgresWishlistSearchRepository>(db), catalogService);
+    auto matchingService =
+        std::make_shared<matching::MatchingService>(catalogService, wishlistService, accountService);
+    auto matchingJob = std::make_shared<jobs::MatchingJob>(
+        matchingService, std::make_shared<matching::PostgresMatchingRepository>(db),
+        std::make_shared<jobs::LoggingMatchNotifier>(), std::chrono::seconds(config.matchingIntervalSeconds));
 
     auto& app = drogon::app();
     if (std::filesystem::exists(config.drogonConfig)) {
@@ -103,6 +110,8 @@ int main() {
     app.registerController(std::make_shared<accounts::AccountController>(accountService, cookie));
     app.registerController(std::make_shared<catalog::CatalogController>(catalogService));
     app.registerController(std::make_shared<wishlist_search::WishlistSearchController>(wishlistService));
+    app.registerController(std::make_shared<matching::MatchingController>(matchingService));
+    matchingJob->start();
 
     installHttpPolicy(config.frontendOrigin);
 

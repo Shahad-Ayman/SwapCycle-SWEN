@@ -214,6 +214,17 @@ drogon::Task<std::pair<std::vector<BookCopy>, std::int64_t>> PostgresCatalogRepo
     co_return std::make_pair(std::move(copies), counted[0]["total"].as<std::int64_t>());
 }
 
+drogon::Task<std::vector<BookCopy>> PostgresCatalogRepository::listAvailable(int limit) {
+    const auto result = co_await db_->execSqlCoro(
+        std::string(kCopySelect) +
+            " WHERE c.deleted_at IS NULL AND c.status = 'AVAILABLE' ORDER BY c.created_at, c.id LIMIT $1::int",
+        limit);
+    std::vector<BookCopy> copies;
+    copies.reserve(result.size());
+    for (const auto& row : result) copies.push_back(copyFromRow(row));
+    co_return copies;
+}
+
 drogon::Task<std::vector<Photo>> PostgresCatalogRepository::listPhotos(std::vector<std::string> copyIds) {
     std::vector<Photo> photos;
     if (copyIds.empty()) co_return photos;
