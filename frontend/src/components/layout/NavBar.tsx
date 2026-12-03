@@ -29,6 +29,9 @@ export default function NavBar() {
             <NavLink to="/wishlist" className={linkClass}>
               Wish list
             </NavLink>
+            <NavLink to="/matches" className={linkClass}>
+              Swaps
+            </NavLink>
             <NavLink to="/profile" className={linkClass}>
               {user.displayName}
             </NavLink>

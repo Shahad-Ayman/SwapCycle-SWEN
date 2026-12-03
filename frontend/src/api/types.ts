@@ -242,3 +242,52 @@ export interface WishItem {
   fulfilledAt: string | null;
   createdAt: string;
 }
+
+// ---- Matching and recommendations ----
+
+export const MATCH_REASON_CODES = ['WISHLIST_TITLE', 'WISHLIST_INTEREST', 'LANGUAGE', 'CONDITION'] as const;
+export type MatchReasonCode = (typeof MATCH_REASON_CODES)[number];
+
+export interface MatchReason {
+  code: MatchReasonCode;
+  /** Plain-language reason, already written for the viewer. */
+  text: string;
+}
+
+export interface MatchBook {
+  copyId: string;
+  title: string;
+  author: string;
+  edition: string;
+  language: LanguageCode;
+  genre: Genre;
+  condition: BookCondition;
+  exchangeArea: MeetingArea | null;
+}
+
+/** One hand-over. The viewer appears with displayName "You". */
+export interface MatchLeg {
+  giver: OwnerSummary;
+  receiver: OwnerSummary;
+  book: MatchBook;
+  reasons: MatchReason[];
+}
+
+/** A suggested 2- or 3-way swap, from the viewer's point of view. */
+export interface Match {
+  /** The swap's dedupe key (64 hex characters). */
+  id: string;
+  size: 2 | 3;
+  summary: string;
+  youGive: MatchBook;
+  youReceive: MatchBook;
+  /** Hand-overs in order, starting with the viewer's. */
+  legs: MatchLeg[];
+}
+export type MatchPage = Page<Match>;
+
+export interface Recommendation {
+  listing: BookListing;
+  reasons: string[];
+}
+export type RecommendationPage = Page<Recommendation>;

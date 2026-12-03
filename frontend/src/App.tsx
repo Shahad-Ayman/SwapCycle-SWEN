@@ -15,6 +15,8 @@ import SearchResults from './pages/home/SearchResults';
 import AddBook from './pages/listings/AddBook';
 import EditBook from './pages/listings/EditBook';
 import MyBooks from './pages/listings/MyBooks';
+import MatchDetails from './pages/matches/MatchDetails';
+import SuggestedMatches from './pages/matches/SuggestedMatches';
 import { LoadingState } from './pages/PageParts';
 import EditProfile from './pages/profile/EditProfile';
 import MyProfile from './pages/profile/MyProfile';
@@ -77,6 +79,8 @@ export default function App() {
           <Route path="/my-books" element={<MyBooks />} />
           <Route path="/wishlist" element={<WishList />} />
           <Route path="/wishlist/new" element={<AddWishItem />} />
+          <Route path="/matches" element={<SuggestedMatches />} />
+          <Route path="/matches/:matchId" element={<MatchDetails />} />
           <Route path="/profile" element={<MyProfile />} />
           <Route path="/profile/edit" element={<EditProfile />} />
           <Route path="/profile/privacy" element={<PrivacySettings />} />
