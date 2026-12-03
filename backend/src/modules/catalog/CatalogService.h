@@ -40,6 +40,10 @@ public:
 
     // Validates the filters, then returns AVAILABLE listings. Used by wishlist_search.
     drogon::Task<Page<ListingView>> search(SearchFilters filters);
+    // Every AVAILABLE copy (no photos or owner names), oldest first. Used by
+    // matching, which needs the whole set at once rather than one page.
+    static constexpr int kMaxCopiesForMatching = 100'000;
+    drogon::Task<std::vector<BookCopy>> listAvailableCopies();
 
     drogon::Task<Photo> addPhoto(std::string ownerId, std::string copyId, std::string bytes);
     drogon::Task<void> deletePhoto(std::string ownerId, std::string copyId, std::string photoId);

@@ -52,6 +52,17 @@ drogon::Task<std::vector<WishItem>> PostgresWishlistSearchRepository::listForUse
     co_return items;
 }
 
+drogon::Task<std::vector<OwnedWishItem>> PostgresWishlistSearchRepository::listAllOpen(int limit) {
+    const auto result = co_await db_->execSqlCoro(std::string("SELECT user_id::text AS user_id, ") + kColumns +
+                                                      " FROM wish_items WHERE fulfilled_at IS NULL"
+                                                      " ORDER BY created_at, id LIMIT $1::int",
+                                                  limit);
+    std::vector<OwnedWishItem> items;
+    items.reserve(result.size());
+    for (const auto& row : result) items.push_back(OwnedWishItem{row["user_id"].as<std::string>(), itemFromRow(row)});
+    co_return items;
+}
+
 drogon::Task<std::int64_t> PostgresWishlistSearchRepository::countForUser(std::string userId) {
     const auto result =
         co_await db_->execSqlCoro("SELECT count(*) AS total FROM wish_items WHERE user_id = $1::uuid", userId);

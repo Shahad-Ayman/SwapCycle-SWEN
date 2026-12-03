@@ -46,6 +46,10 @@ drogon::Task<std::vector<WishItem>> WishlistSearchService::listWishItems(std::st
     co_return co_await repository_->listForUser(std::move(userId));
 }
 
+drogon::Task<std::vector<OwnedWishItem>> WishlistSearchService::listOpenWishItems() {
+    co_return co_await repository_->listAllOpen(kMaxWishItemsForMatching);
+}
+
 drogon::Task<WishItem> WishlistSearchService::addWishItem(std::string userId, WishItemInput input) {
     auto valid = validated(std::move(input));
     const auto count = co_await repository_->countForUser(userId);

@@ -49,6 +49,13 @@ struct WishItem {
     std::optional<std::string> fulfilledAt;
 };
 
+// A wish list entry together with the reader it belongs to. Only used inside
+// the server (matching); never sent to other readers.
+struct OwnedWishItem {
+    std::string userId;
+    WishItem item;
+};
+
 Json::Value toJson(const WishItem& item);
 
 // Parses a POST /wishlist body. Throws common::ApiError for wrong JSON types;

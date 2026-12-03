@@ -20,6 +20,9 @@ public:
                           std::shared_ptr<catalog::CatalogService> catalog);
 
     drogon::Task<std::vector<WishItem>> listWishItems(std::string userId);
+    // Every reader's entries that are still wanted. Used by matching only.
+    static constexpr int kMaxWishItemsForMatching = 200'000;
+    drogon::Task<std::vector<OwnedWishItem>> listOpenWishItems();
     drogon::Task<WishItem> addWishItem(std::string userId, WishItemInput input);
     drogon::Task<void> removeWishItem(std::string userId, std::string wishItemId);
     // Change the priority and/or mark the entry found ("Got it") or still wanted.
