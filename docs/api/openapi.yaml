@@ -6,7 +6,8 @@ info:
     JSON REST API for SwapCycle. This file is the source of truth for the API contract.
 
     Sprint 1 covers accounts, book listings (catalog), wish lists and search.
-    Exchange, matching, handover, disputes, messaging, notifications and reviews
+    Sprint 3 adds matching (suggested 2- and 3-way swaps) and recommendations.
+    Exchange, handover, disputes, messaging, notifications and reviews
     are added by later sprints.
 
     Conventions:
@@ -25,6 +26,7 @@ tags:
   - name: books
   - name: wishlist
   - name: search
+  - name: matching
 
 paths:
   /auth/register:
@@ -551,6 +553,88 @@ paths:
                 properties: { data: { $ref: '#/components/schemas/BookListingPage' } }
         '400': { $ref: '#/components/responses/ValidationFailed' }
 
+  /matches:
+    get:
+      tags: [matching]
+      summary: Your suggested swaps
+      description: |
+        Two-way and three-way swaps you are part of, best first. In every swap each
+        reader gives one book and receives one they asked for. A book fits a wish
+        when it has the wished title (and author, if given) or genre, the wished
+        language (if given), and at least the wished minimum condition.
+
+        Ranking uses the same rules for everyone and only facts about the swap:
+        direct swaps first, exact titles over genre interests, wish priority,
+        condition, shared exchange areas, and how long the wishes have waited.
+        Account age, exchange history and reviews are never used. Suggestions are
+        computed from a snapshot that is at most a few seconds old; the exchange
+        module re-checks availability when a proposal is accepted.
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Your suggested swaps.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties: { data: { $ref: '#/components/schemas/MatchPage' } }
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /matches/{matchId}:
+    get:
+      tags: [matching]
+      summary: One suggested swap, with the reason for each hand-over
+      description: |
+        Only readers in the swap can open it; anyone else gets 404, as does a swap
+        that no longer exists (a book was withdrawn or reserved, or a wish changed).
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - name: matchId
+          in: path
+          required: true
+          schema: { $ref: '#/components/schemas/MatchId' }
+      responses:
+        '200':
+          description: The swap, written from your point of view.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties: { data: { $ref: '#/components/schemas/Match' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /recommendations:
+    get:
+      tags: [matching]
+      summary: Books you might like
+      description: |
+        Available books (never your own) that fit your wish list, your reading
+        interests or books you received in past exchanges, best first, each with
+        the reasons it was picked. Being in your area only breaks ties. Readers
+        with no exchange history get recommendations from interests and wishes.
+      security: [{ sessionCookie: [] }]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Recommended listings.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties: { data: { $ref: '#/components/schemas/RecommendationPage' } }
+        '400': { $ref: '#/components/responses/ValidationFailed' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
 components:
   securitySchemes:
     sessionCookie:
@@ -831,3 +915,88 @@ components:
         fulfilled: { type: boolean, description: True once marked "Got it". }
         fulfilledAt: { type: string, format: date-time, nullable: true }
         createdAt: { type: string, format: date-time }
+
+    MatchId:
+      type: string
+      pattern: '^[0-9a-f]{64}$'
+      description: |
+        The swap's dedupe key: SHA-256 of the cycle rotated so the lowest user id
+        gives first, then its ordered user/copy pairs. Stable while the same
+        readers swap the same books.
+
+    MatchReason:
+      type: object
+      required: [code, text]
+      properties:
+        code:
+          type: string
+          enum: [WISHLIST_TITLE, WISHLIST_INTEREST, LANGUAGE, CONDITION]
+        text: { type: string, description: Plain-language reason, written for the viewer. }
+
+    MatchBook:
+      type: object
+      required: [copyId, title, author, edition, language, genre, condition, exchangeArea]
+      properties:
+        copyId: { type: string, format: uuid }
+        title: { type: string }
+        author: { type: string }
+        edition: { type: string }
+        language: { $ref: '#/components/schemas/LanguageCode' }
+        genre: { $ref: '#/components/schemas/Genre' }
+        condition: { $ref: '#/components/schemas/BookCondition' }
+        exchangeArea:
+          nullable: true
+          allOf: [{ $ref: '#/components/schemas/MeetingArea' }]
+
+    MatchLeg:
+      description: One hand-over. The viewer appears with displayName "You".
+      type: object
+      required: [giver, receiver, book, reasons]
+      properties:
+        giver: { $ref: '#/components/schemas/OwnerSummary' }
+        receiver: { $ref: '#/components/schemas/OwnerSummary' }
+        book: { $ref: '#/components/schemas/MatchBook' }
+        reasons:
+          type: array
+          items: { $ref: '#/components/schemas/MatchReason' }
+
+    Match:
+      type: object
+      required: [id, size, summary, youGive, youReceive, legs]
+      properties:
+        id: { $ref: '#/components/schemas/MatchId' }
+        size: { type: integer, enum: [2, 3] }
+        summary: { type: string, description: Plain-language explanation of the whole swap. }
+        youGive: { $ref: '#/components/schemas/MatchBook' }
+        youReceive: { $ref: '#/components/schemas/MatchBook' }
+        legs:
+          type: array
+          minItems: 2
+          maxItems: 3
+          description: The hand-overs in order, starting with yours.
+          items: { $ref: '#/components/schemas/MatchLeg' }
+
+    MatchPage:
+      type: object
+      required: [items, page, pageSize, total]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Match' } }
+        page: { type: integer }
+        pageSize: { type: integer }
+        total: { type: integer }
+
+    Recommendation:
+      type: object
+      required: [listing, reasons]
+      properties:
+        listing: { $ref: '#/components/schemas/BookListing' }
+        reasons: { type: array, items: { type: string } }
+
+    RecommendationPage:
+      type: object
+      required: [items, page, pageSize, total]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Recommendation' } }
+        page: { type: integer }
+        pageSize: { type: integer }
+        total: { type: integer }
