@@ -98,7 +98,7 @@ for now recommendations use wishes and interests only.
    campus; the pages compute the full list live, so nothing is lost.
 3. Closes suggestions that were not found in this run (`closed_at`), e.g. after a book is withdrawn.
 4. Claims participants not yet notified and passes them to `MatchNotifier`. Each reader is told about a swap once.
-   Until the notifications module exists, `LoggingMatchNotifier` only logs a count (never names or ids).
+   Until the notifications module exists, `LoggingMatchNotifier` only logs one line per notice with the swap size (never names, ids or titles).
 
 The pages do not depend on the job: `GET /matches` searches the current snapshot (cached for 15 seconds), so a
 reader sees new swaps immediately and never sees a swap whose book was withdrawn.
@@ -134,7 +134,7 @@ a Windows laptop):
 | `GET /recommendations` | 0.10 s | 5 s |
 
 A full job run on the same database recorded 20,021 swaps and notified all 40,042 participants once; writing the
-rows took 67 s, inside the 300 s interval. On this data every reader's top 10 were direct swaps, because the many
+rows took 67 s after the swaps were found; the whole run took under 3 minutes, inside the 300 s interval. On this data every reader's top 10 were direct swaps, because the many
 genre-interest wishes create plenty of 2-way swaps and direct swaps get a bonus.
 
 ## 8. How to test

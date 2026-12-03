@@ -20,7 +20,7 @@
 namespace swapcycle::jobs {
 
 // Delivers "new suitable swap" notices. The notifications module provides the
-// real implementation; until then LoggingMatchNotifier only logs how many.
+// real implementation; until then LoggingMatchNotifier logs one line per notice, without names or ids.
 class MatchNotifier {
 public:
     virtual ~MatchNotifier() = default;
